@@ -8,6 +8,13 @@
 <meta property="og:title" content="Moaz Elgendy, DevOps &amp; Cloud Engineer">
 <meta property="og:description" content="Kubernetes platforms, GitOps pipelines and infrastructure as code on AWS. The journey from networking to DevOps.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://moaz-elgendy.github.io/">
+<meta property="og:image" content="https://moaz-elgendy.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Moaz Elgendy, DevOps &amp; Cloud Engineer">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://moaz-elgendy.github.io/">
 <meta name="theme-color" content="#14204a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314204a'/%3E%3Cpath d='M7 23V9h4l5 8 5-8h4v14h-4v-7l-5 7-5-7v7z' fill='%23f2c14e'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/BricolageGrotesque-0.woff2" as="font" type="font/woff2" crossorigin>
@@ -81,12 +88,11 @@ a{color:inherit}
 @supports (animation-timeline:view()){.year{animation:par linear both;animation-timeline:view()}}
 @keyframes par{from{translate:0 30vh}to{translate:0 -30vh}}
 .when{font-weight:800;font-size:20px;margin:0 0 14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
-.ch h2{font-size:clamp(38px,7vw,104px);max-width:11em;line-height:.95}
+.ch h2{font-size:clamp(38px,7vw,104px);max-width:11em;line-height:.95;text-wrap:balance}
 .ch h2 span{display:inline-block;overflow:hidden;vertical-align:top;padding:.05em .26em 0 0}
 .ch h2 b{display:block;font-weight:800;transition:translate .6s cubic-bezier(.2,.9,.2,1) calc(var(--i)*.06s)}
 .js .ch h2 b{translate:0 110%}.js .ch.on h2 b{translate:0}
 .ch p{max-width:34em;margin:22px 0 0}
-.ch p.small{font-size:16px;opacity:.85}
 blockquote{margin:30px 0 0;padding-left:22px;border-left:8px solid var(--hi);font-size:clamp(21px,2.6vw,32px);font-weight:600;line-height:1.25;max-width:22em}
 
 /* tools = stops on a branch line that leaves the spine; every row reaches back to the spine */
@@ -105,7 +111,7 @@ blockquote{margin:30px 0 0;padding-left:22px;border-left:8px solid var(--hi);fon
 .shot{display:block;width:min(100%,900px);height:auto;margin:56px 0 30px;background:#fff;border:4px solid var(--ink);border-radius:8px;box-shadow:12px 12px 0 var(--line);transition:clip-path 1s cubic-bezier(.7,0,.2,1) .4s,box-shadow .7s}
 .shot.tall{width:min(100%,400px)}
 .js .shot{clip-path:inset(0 100% 0 0)}.js .ch.on .shot{clip-path:inset(-20px)}
-.ecg{display:block;width:min(100%,760px);height:auto;margin:44px 0 0;overflow:visible}
+.ecg{display:block;width:min(100%,760px);height:auto;margin:44px 0 30px;overflow:visible}
 .ecg path{fill:none;stroke:var(--hi);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1;animation:trace 3.2s linear infinite}
 @keyframes trace{from{stroke-dashoffset:1}}
 .ch .links{margin-top:8px}
@@ -113,6 +119,18 @@ blockquote{margin:30px 0 0;padding-left:22px;border-left:8px solid var(--hi);fon
 .cv{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:26px 40px;margin:56px 0 0;padding:0;max-width:980px}
 .cv h3{margin:0 0 6px;font-size:16px}.cv p{margin:0;font-size:16px}
 footer{padding:40px 0 60px;font-size:15px;opacity:.8;max-width:40em}
+.ch h3{font:800 clamp(22px,2.3vw,32px)/1.05 "Bricolage Grotesque",sans-serif;text-transform:uppercase;margin:36px 0 0}
+.ch h3+p{margin-top:10px}
+.zoom{display:block;cursor:zoom-in}
+
+/* project chapters on wide screens: heading across the top, story left, evidence (numbers, picture, video) right */
+@media (min-width:1100px){
+  .ch.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;column-gap:5vw;align-content:center;
+    grid-template-areas:"when when" "h2 h2" "txt side" "links side"}
+  .split>.when{grid-area:when}.split>h2{grid-area:h2}.split>.txt{grid-area:txt}.split>.links{grid-area:links;align-self:start}
+  .split>.side{grid-area:side;align-self:center}
+  .side>:first-child{margin-top:22px}.side>*+*{margin-top:40px}.side .shot{margin-bottom:0}.side .zoom .shot{margin-top:0}
+}
 
 /* short desktop screens (laptops with display scaling): buttons go under the network so they stay on the first screen */
 @media (min-width:801px) and (max-height:880px){
@@ -159,7 +177,7 @@ footer{padding:40px 0 60px;font-size:15px;opacity:.8;max-width:40em}
       <dl>
         <dt style="--i:0">Name:</dt><dd style="--i:0">moaz-elgendy</dd>
         <dt style="--i:1">Role:</dt><dd style="--i:1">DevOps &amp; Cloud Engineer</dd>
-        <dt style="--i:2">Labels:</dt><dd style="--i:2">background=networking<br>degree=communication-eng</dd>
+        <dt style="--i:2">Labels:</dt><dd style="--i:2">background=networking<br>degree=communication-eng<br>side-track=mlops</dd>
         <dt style="--i:3">Node:</dt><dd style="--i:3">Giza, Egypt</dd>
         <dt style="--i:4">Status:</dt><dd style="--i:4"><span class="ok">Ready</span>, open to DevOps roles</dd>
         <dt style="--i:5">Stack:</dt><dd style="--i:5" class="stack" data-stack="kubernetes:Kubernetes,docker:Docker,terraform:Terraform,aws:AWS,ansible:Ansible,jenkins:Jenkins,argo:Argo CD,githubactions:GitHub Actions,prometheus:Prometheus,grafana:Grafana,linux:Linux,python:Python"></dd>
@@ -203,99 +221,105 @@ footer{padding:40px 0 60px;font-size:15px;opacity:.8;max-width:40em}
     <ul class="stops" data-tools="cisco:Cisco,python:Python,ansible:Ansible,linux:Linux,gnubash:Bash"></ul>
   </section>
 
-  <section class="ch" id="pipeline" data-theme="blush">
+  <section class="ch split" id="training" data-theme="blush">
     <div class="display year" aria-hidden="true">CI</div>
-    <p class="when">DEPI DevOps training, first project</p>
-    <h2 class="display">My first pipeline, end to end</h2>
-    <p>A React app, containerised twice: a development image with live reload, and a production image that is only Nginx and the static build. GitHub Actions tests and builds it, uploads the artifact to S3, then deploys to EC2 with Docker Compose. A separate Jenkins pipeline runs the same tests.</p>
-    <p class="small">Early work. The repository layout has drifted since, and its README says so.</p>
-    <ul class="stops" data-tools="react:React,docker:Docker,githubactions:GitHub Actions,jenkins:Jenkins,aws:S3 + EC2,nginx:Nginx"></ul>
-    <img class="shot tall" loading="lazy" width="640" height="960" src="assets/img/pipeline-architecture.jpg" alt="Pipeline diagram: git push triggers GitHub Actions, which runs Docker tests, builds React, creates an artifact and uploads it to S3. EC2 pulls it and serves it from an Nginx container with Docker Compose.">
-    <nav class="links"><a class="btn" href="https://github.com/Moaz-Elgendy/react-docker-pipeline">Read the code</a></nav>
-  </section>
-
-  <section class="ch" id="services" data-theme="mint">
-    <div class="display year" aria-hidden="true">K8s</div>
-    <p class="when">DEPI DevOps training, second project</p>
-    <h2 class="display">Five services, one cluster</h2>
-    <p>An asynchronous Fibonacci calculator, built to watch one request cross service boundaries. The API stores the request in PostgreSQL and publishes it to Redis. A separate worker computes the result. Ingress sends / to the client and /api to the server.</p>
-    <ul class="stops" data-tools="react:React,nodedotjs:Node.js,postgresql:PostgreSQL,redis:Redis,docker:Docker,kubernetes:Kubernetes,nginx:Ingress,githubactions:GitHub Actions"></ul>
-    <div class="facts">
-      <div><b>5</b><span>services: client, API, worker, PostgreSQL, Redis</span></div>
-      <div><b>11</b><span>Kubernetes resources, from Ingress to PVC</span></div>
-      <div><b>3</b><span>replicas each for the client and the API</span></div>
+    <p class="when">June to December 2025, DEPI DevOps training</p>
+    <h2 class="display">First pipeline, first cluster</h2>
+    <div class="txt">
+      <h3>A React app, shipped to EC2</h3>
+      <p>Containerised twice: a development image with live reload, and a production image that is only Nginx and the static build. GitHub Actions tests and builds it, uploads the artifact to S3, then deploys to EC2 with Docker Compose. A separate Jenkins pipeline runs the same tests.</p>
+      <h3>Five services on Kubernetes</h3>
+      <p>An asynchronous Fibonacci calculator, built to watch one request cross service boundaries. The API stores the request in PostgreSQL and publishes it to Redis, and a separate worker computes the result. Ingress sends / to the client and /api to the server.</p>
+      <ul class="stops" data-tools="react:React,docker:Docker,githubactions:GitHub Actions,jenkins:Jenkins,aws:S3 + EC2,nginx:Nginx,nodedotjs:Node.js,postgresql:PostgreSQL,redis:Redis,kubernetes:Kubernetes"></ul>
     </div>
-    <img class="shot" loading="lazy" width="1710" height="641" src="assets/img/services-kubectl.png" alt="Terminal output of kubectl get pods, deployments and services: nine pods running, five deployments ready, five ClusterIP services">
-    <nav class="links"><a class="btn" href="https://github.com/Moaz-Elgendy/microservices-lab">Read the code</a></nav>
+    <div class="side">
+      <a class="zoom" href="assets/img/pipeline-architecture.jpg" title="Open full size"><img class="shot tall" loading="lazy" width="640" height="960" src="assets/img/pipeline-architecture.jpg" alt="Pipeline diagram: git push triggers GitHub Actions, which runs Docker tests, builds React, creates an artifact and uploads it to S3. EC2 pulls it and serves it from an Nginx container with Docker Compose."></a>
+    </div>
+    <nav class="links"><a class="btn" href="https://github.com/Moaz-Elgendy/react-docker-pipeline">Pipeline code</a><a class="btn" href="https://github.com/Moaz-Elgendy/microservices-lab">Cluster code</a></nav>
   </section>
 
-  <section class="ch" id="pulse" data-theme="lilac">
+  <section class="ch split" id="pulse" data-theme="lilac">
     <div class="display year" aria-hidden="true">ECG</div>
     <p class="when">August 2025 to June 2026, graduation project</p>
     <h2 class="display">A side track that got published</h2>
-    <p>PULSE classifies heartbeats and forecasts vital signs. I trained 1D CNN and CNN-LSTM models on the MIT-BIH Arrhythmia Database and built the ECG preprocessing. SMOTE ran on the training split only, so synthetic beats never reached validation or test data.</p>
-    <p>Then I deployed the team's FastAPI backend on AWS EC2. The paper was presented at IMSA 2026 and published in IEEE Xplore.</p>
-    <svg class="ecg" viewBox="0 0 640 120" role="img" aria-label="Animated ECG trace"><path id="ecg" pathLength="1"/></svg>
-    <ul class="stops" data-tools="python:Python,tensorflow:TensorFlow,keras:Keras,scikitlearn:scikit-learn,nvidia:CUDA,fastapi:FastAPI,aws:EC2"></ul>
-    <div class="facts">
-      <div><b>99.15%</b><span>test accuracy, five heartbeat classes</span></div>
-      <div><b>93.3%</b><span>macro F1 on the same test set</span></div>
-      <div><b>60 s</b><span>vital-sign forecast horizon with iTransformer</span></div>
+    <div class="txt">
+      <p>PULSE classifies heartbeats and forecasts vital signs. I trained 1D CNN and CNN-LSTM models on the MIT-BIH Arrhythmia Database and built the ECG preprocessing. SMOTE ran on the training split only, so synthetic beats never reached validation or test data.</p>
+      <p>Then I deployed the team's FastAPI backend on AWS EC2. The paper was presented at IMSA 2026 and published in IEEE Xplore.</p>
+      <ul class="stops" data-tools="python:Python,tensorflow:TensorFlow,keras:Keras,scikitlearn:scikit-learn,nvidia:CUDA,fastapi:FastAPI,aws:EC2"></ul>
     </div>
-    <nav class="links" style="margin-top:44px"><a class="btn go" href="https://ieeexplore.ieee.org/document/11700245">Read the paper on IEEE Xplore</a></nav>
+    <div class="side">
+      <div class="facts">
+        <div><b>99.15%</b><span>test accuracy, five heartbeat classes</span></div>
+        <div><b>93.3%</b><span>macro F1 on the same test set</span></div>
+        <div><b>60 s</b><span>vital-sign forecast horizon with iTransformer</span></div>
+      </div>
+      <svg class="ecg" viewBox="0 0 640 120" role="img" aria-label="Animated ECG trace"><path id="ecg" pathLength="1"/></svg>
+    </div>
+    <nav class="links"><a class="btn go" href="https://ieeexplore.ieee.org/document/11700245">Read the paper on IEEE Xplore</a></nav>
   </section>
 
-  <section class="ch" id="sentinel" data-theme="night">
+  <section class="ch split" id="sentinel" data-theme="night">
     <div class="display year" aria-hidden="true">SRE</div>
     <p class="when">September 2026, flagship project</p>
     <h2 class="display">A cluster that fixes itself</h2>
-    <p>Sentinel SRE watches a multi-service app on K3s through Prometheus metrics, Loki logs and Alertmanager alerts. It chooses one of four fixes: restart, scale, rollback or chaos-fault reset. A 30-second confirmation window stops short spikes from triggering anything.</p>
-    <blockquote>The model advises. Policy authorises. Typed executors act. Recovery checks decide whether it worked.</blockquote>
-    <p>Terraform provisions the AWS hosts. GitHub Actions builds the images, pushes them to ECR and deploys through Systems Manager, signing in with OIDC. Anything outside the allow-list goes to an engineer on Slack.</p>
-    <ul class="stops" data-tools="terraform:Terraform,aws:AWS,k3s:K3s,prometheus:Prometheus,grafana:Loki + Grafana,fastapi:FastAPI,githubactions:GitHub Actions,react:Console"></ul>
-    <div class="facts">
-      <div><b>30–90 s</b><span>to recover injected HTTP 5xx and high-CPU failures</span></div>
-      <div><b>308</b><span>automated backend tests</span></div>
-      <div><b>4</b><span>allow-listed actions, each gated by RBAC, confidence and cooldown</span></div>
-      <div><b>0</b><span>stored AWS access keys</span></div>
+    <div class="txt">
+      <p>Sentinel SRE watches a multi-service app on K3s through Prometheus metrics, Loki logs and Alertmanager alerts. It chooses one of four fixes: restart, scale, rollback or chaos-fault reset. A 30-second confirmation window stops short spikes from triggering anything.</p>
+      <blockquote>The model advises. Policy authorises. Typed executors act. Recovery checks decide whether it worked.</blockquote>
+      <p>Terraform provisions the AWS hosts. GitHub Actions builds the images, pushes them to ECR and deploys through Systems Manager, signing in with OIDC. Anything outside the allow-list goes to an engineer on Slack.</p>
+      <ul class="stops" data-tools="terraform:Terraform,aws:AWS,k3s:K3s,prometheus:Prometheus,grafana:Loki + Grafana,fastapi:FastAPI,githubactions:GitHub Actions,react:Console"></ul>
     </div>
-    <video class="shot" controls preload="none" width="1881" height="942" poster="assets/img/sentinel-console.png" aria-label="66-second demo: Sentinel handles an HTTP chaos incident and validates recovery">
-      <source src="https://moaz-elgendy.github.io/Sentinel-SRE/docs/media/sentinel-demo.mp4" type="video/mp4">
-    </video>
-    <nav class="links"><a class="btn go" href="https://moaz-elgendy.github.io/Sentinel-SRE/">Open the full showcase</a><a class="btn" href="https://github.com/Moaz-Elgendy/Sentinel-SRE">Read the code</a></nav>
+    <div class="side">
+      <div class="facts">
+        <div><b>30–90 s</b><span>to recover injected HTTP 5xx and high-CPU failures</span></div>
+        <div><b>308</b><span>automated backend tests</span></div>
+        <div><b>4</b><span>allow-listed actions, each gated by RBAC, confidence and cooldown</span></div>
+        <div><b>0</b><span>stored AWS access keys</span></div>
+      </div>
+      <video class="shot" controls preload="none" width="1881" height="942" poster="assets/img/sentinel-console.png" aria-label="66-second demo: Sentinel handles an HTTP chaos incident and validates recovery">
+        <source src="https://moaz-elgendy.github.io/Sentinel-SRE/docs/media/sentinel-demo.mp4" type="video/mp4">
+      </video>
+    </div>
+    <nav class="links"><a class="btn go" href="https://moaz-elgendy.github.io/Sentinel-SRE/" aria-label="Open the Sentinel SRE showcase">Open the full showcase</a><a class="btn" href="https://github.com/Moaz-Elgendy/Sentinel-SRE" aria-label="Read the Sentinel SRE code">Read the code</a></nav>
   </section>
 
-  <section class="ch" id="gitops" data-theme="sky">
+  <section class="ch split" id="gitops" data-theme="sky">
     <div class="display year" aria-hidden="true">2026</div>
-    <p class="when">November 2026, project</p>
+    <p class="when">November 2026, personal project</p>
     <h2 class="display">A GitOps platform on one old laptop</h2>
-    <p>Two KVM virtual machines, 8 GB of RAM, a real kubeadm cluster. Jenkins builds and scans the image, then commits the new tag to Git. Argo CD does the rest with self-heal and prune. Jenkins never touches the cluster.</p>
-    <p>The same season I worked as a DevOps intern at iVolve Technologies: <a href="https://github.com/Moaz-Elgendy/ivolve-project">28 documented labs</a> that take an app from a local build to a GitOps release, then a <a href="https://moaz-elgendy.github.io/ivolve-final-project/">final project</a> that runs the same pipeline on EKS with Terraform and Vault.</p>
-    <ul class="stops" data-tools="ansible:Ansible,kubernetes:kubeadm,github:Webhook,jenkins:Jenkins,trivy:Trivy,docker:Docker Hub,argo:Argo CD,helm:Helm,prometheus:Prometheus,grafana:Grafana,mysql:MySQL"></ul>
-    <div class="facts">
-      <div><b>8</b><span>Ansible roles rebuild everything from bare VMs</span></div>
-      <div><b>1:36</b><span>minutes from commit to scanned image</span></div>
-      <div><b>0</b><span>manual kubectl apply per release</span></div>
+    <div class="txt">
+      <p>Two KVM virtual machines, 8 GB of RAM, a real kubeadm cluster. Jenkins builds and scans the image, then commits the new tag to Git. Argo CD does the rest with self-heal and prune. Jenkins never touches the cluster.</p>
+      <ul class="stops" data-tools="ansible:Ansible,kubernetes:kubeadm,github:Webhook,jenkins:Jenkins,trivy:Trivy,docker:Docker Hub,argo:Argo CD,helm:Helm,prometheus:Prometheus,grafana:Grafana,mysql:MySQL"></ul>
+      <div class="facts">
+        <div><b>8</b><span>Ansible roles rebuild everything from bare VMs</span></div>
+        <div><b>1:36</b><span>minutes from commit to scanned image</span></div>
+        <div><b>0</b><span>manual kubectl apply per release</span></div>
+      </div>
     </div>
-    <img class="shot" loading="lazy" width="1200" height="850" src="assets/img/gitops-architecture.svg" alt="Architecture: a GitHub webhook triggers Jenkins, which builds, scans and pushes the image to Docker Hub and commits the tag to Git. Argo CD syncs the kubeadm cluster.">
-    <nav class="links"><a class="btn go" href="https://moaz-elgendy.github.io/kubeadm-project/">Open the full showcase</a><a class="btn" href="https://github.com/Moaz-Elgendy/kubeadm-project">Read the code</a></nav>
+    <div class="side">
+      <a class="zoom" href="assets/img/gitops-architecture.svg" title="Open full size"><img class="shot" loading="lazy" width="1200" height="850" src="assets/img/gitops-architecture.svg" alt="Architecture: a GitHub webhook triggers Jenkins, which builds, scans and pushes the image to Docker Hub and commits the tag to Git. Argo CD syncs the kubeadm cluster."></a>
+    </div>
+    <nav class="links"><a class="btn go" href="https://moaz-elgendy.github.io/kubeadm-project/" aria-label="Open the GitOps platform showcase">Open the full showcase</a><a class="btn" href="https://github.com/Moaz-Elgendy/kubeadm-project" aria-label="Read the GitOps platform code">Read the code</a></nav>
   </section>
 
-  <section class="ch" id="eks" data-theme="butter">
+  <section class="ch split" id="eks" data-theme="butter">
     <div class="display year" aria-hidden="true">EKS</div>
     <p class="when">November 2026, iVolve final project</p>
-    <h2 class="display">The same pipeline, now on EKS</h2>
-    <p>The final project moves the GitOps pattern to managed cloud. Terraform builds the VPC, one EKS cluster, nine ECR repositories and the Jenkins host, with state in S3. Ansible configures Jenkins through dynamic inventory. One Jenkins pipeline builds three services, scans them with Trivy, pushes to ECR and commits the new tag. Argo CD deploys each environment from its own branch.</p>
-    <p>Secrets live in HashiCorp Vault, auto-unsealed with KMS and injected into pods by a sidecar. Prometheus and Grafana watch the cluster. Jenkins never talks to the cluster.</p>
-    <ul class="stops" data-tools="terraform:Terraform,aws:EKS + ECR,ansible:Ansible,jenkins:Jenkins,trivy:Trivy,helm:Helm,argo:Argo CD,vault:Vault,prometheus:Prometheus,grafana:Grafana"></ul>
-    <div class="facts">
-      <div><b>3</b><span>environments: dev, stg and prod, each with its own branch and namespace</span></div>
-      <div><b>9</b><span>ECR repositories from one Terraform module</span></div>
-      <div><b>4</b><span>Terraform modules: network, EC2, ECR, EKS</span></div>
-      <div><b>0</b><span>secrets in Git, all served by Vault</span></div>
+    <h2 class="display">From one laptop to EKS</h2>
+    <div class="txt">
+      <p>Same GitOps idea, now with what production needs. Terraform builds the VPC, the EKS cluster, nine ECR repositories and the Jenkins host, with state in S3. Ansible configures Jenkins. Vault holds the secrets, auto-unsealed with KMS and injected into pods by a sidecar.</p>
+      <p>One Jenkins pipeline builds three services, scans them with Trivy, pushes to ECR and commits the new tag to the environment's branch. Argo CD syncs dev and stg on its own; prod waits for a manual sync. Jenkins never talks to the cluster.</p>
+      <p>It closed my DevOps internship at iVolve Technologies, after <a href="https://github.com/Moaz-Elgendy/ivolve-project">28 documented labs</a> that take an app from a local build to a GitOps release.</p>
+      <ul class="stops" data-tools="terraform:Terraform,aws:EKS + ECR,ansible:Ansible,jenkins:Jenkins,trivy:Trivy,helm:Helm,argo:Argo CD,vault:Vault,prometheus:Prometheus,grafana:Grafana"></ul>
     </div>
-    <img class="shot" loading="lazy" width="1600" height="1000" src="assets/img/eks-architecture.svg" alt="Architecture: a git push runs Jenkins, which builds, scans with Trivy, pushes to ECR and bumps the image tag on the environment branch. Argo CD syncs that branch to an EKS namespace, with Vault, monitoring and KMS alongside.">
-    <nav class="links"><a class="btn go" href="https://moaz-elgendy.github.io/ivolve-final-project/">Open the full showcase</a><a class="btn" href="https://github.com/Moaz-Elgendy/ivolve-final-project">Read the code</a></nav>
+    <div class="side">
+      <div class="facts">
+        <div><b>3</b><span>environments: dev, stg and prod, each with its own branch and namespace</span></div>
+        <div><b>~1 min</b><span>for a full Jenkins run: build, scan, push and tag bump</span></div>
+        <div><b>0</b><span>secrets in Git. App secrets come from Vault</span></div>
+      </div>
+      <a class="zoom" href="assets/img/eks-architecture.svg" title="Open full size"><img class="shot" loading="lazy" width="1600" height="1000" src="assets/img/eks-architecture.svg" alt="Architecture: a git push runs Jenkins, which builds, scans with Trivy, pushes to ECR and bumps the image tag on the environment branch. Argo CD syncs that branch to an EKS namespace, with Vault, monitoring and KMS alongside."></a>
+    </div>
+    <nav class="links"><a class="btn go" href="https://moaz-elgendy.github.io/ivolve-final-project/" aria-label="Open the EKS project showcase">Open the full showcase</a><a class="btn" href="https://github.com/Moaz-Elgendy/ivolve-final-project" aria-label="Read the EKS project code">Read the code</a></nav>
   </section>
 
   <section class="ch" id="contact" data-theme="paper">
