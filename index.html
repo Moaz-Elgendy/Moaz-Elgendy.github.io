@@ -119,9 +119,13 @@ blockquote{margin:30px 0 0;padding-left:22px;border-left:8px solid var(--hi);fon
 .cv{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:26px 40px;margin:56px 0 0;padding:0;max-width:980px}
 .cv h3{margin:0 0 6px;font-size:16px}.cv p{margin:0;font-size:16px}
 footer{padding:40px 0 60px;font-size:15px;opacity:.8;max-width:40em}
-.ch h3{font:800 clamp(22px,2.3vw,32px)/1.05 "Bricolage Grotesque",sans-serif;text-transform:uppercase;margin:36px 0 0}
+.ch h3{font:800 clamp(22px,2.3vw,32px)/1.05 "Bricolage Grotesque",sans-serif;text-transform:uppercase;margin:36px 0 0;text-wrap:balance}
 .ch h3+p{margin-top:10px}
 .zoom{display:block;cursor:zoom-in}
+.bug{margin:36px 0 0;padding:18px 22px 20px;max-width:36em;border:3px solid var(--fg);border-radius:8px;box-shadow:7px 7px 0 var(--line);transition:box-shadow .7s,border-color .7s}
+.bug .tag{margin:0;font:700 13px/1 "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--hi)}
+.bug h3{margin-top:10px}
+.bug code{font:600 .9em "JetBrains Mono",monospace}
 
 /* project chapters on wide screens: heading across the top, story left, evidence (numbers, picture, video) right */
 @media (min-width:1100px){
@@ -266,6 +270,11 @@ footer{padding:40px 0 60px;font-size:15px;opacity:.8;max-width:40em}
       <p>Sentinel SRE watches a multi-service app on K3s through Prometheus metrics, Loki logs and Alertmanager alerts. It chooses one of four fixes: restart, scale, rollback or chaos-fault reset. A 30-second confirmation window stops short spikes from triggering anything.</p>
       <blockquote>The model advises. Policy authorises. Typed executors act. Recovery checks decide whether it worked.</blockquote>
       <p>Terraform provisions the AWS hosts. GitHub Actions builds the images, pushes them to ECR and deploys through Systems Manager, signing in with OIDC. Anything outside the allow-list goes to an engineer on Slack.</p>
+      <div class="bug">
+        <p class="tag">Hardest bug</p>
+        <h3>The chaos test that wouldn't roll back</h3>
+        <p>The fake bad deploy only changed an environment variable, so root-cause analysis couldn't pin the failure on the deploy with the 0.95 confidence a rollback needs. The quick fix was lowering that bar. Instead, the test now ships a broken image with the <code>Recreate</code> strategy, like a real bad release. Analysis scores it 0.96 and Sentinel rolls back on its own.</p>
+      </div>
       <ul class="stops" data-tools="terraform:Terraform,aws:AWS,k3s:K3s,prometheus:Prometheus,grafana:Loki + Grafana,fastapi:FastAPI,githubactions:GitHub Actions,react:Console"></ul>
     </div>
     <div class="side">
