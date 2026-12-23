@@ -28,10 +28,15 @@ jobs:
           for f in $(grep -oE '(src|href|poster)="(assets/[^"]+|[^":#]+\.pdf)"' index.html | cut -d'"' -f2 | sort -u); do
             [ -f "$f" ] || { echo "missing: $f"; missing=1; }
           done
+          for f in $(grep -oE 'url\((fonts|img)/[^)]+' assets/site.css | sed 's/^url(/assets\//' | sort -u); do
+            [ -f "$f" ] || { echo "missing: $f"; missing=1; }
+          done
           for id in $(grep -oE 'data-(tools|stack)="[^"]+"' index.html | cut -d'"' -f2 | tr ',' '\n' | cut -d: -f1 | sort -u); do
             [ -z "$id" ] || [ -f "assets/logos/$id.svg" ] || { echo "missing logo: $id"; missing=1; }
           done
           exit $missing
+      - name: Test the routing and incident logic
+        run: node --test tests/logic.test.mjs
       - name: Collect the site
         run: mkdir _site && cp -r index.html assets Moaz_Elgendy_CV.pdf _site/
       - uses: actions/configure-pages@v6
